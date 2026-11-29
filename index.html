@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="BLACK JACKET — contador de partidas">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>BLACK JACKET</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#303030;--muted:#999;--text:#f4f4f4;--accent:#e7e7e7;--red:#d45b5b;--green:#8fbd9a;--gold:#d5b56b}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    button,input,select{font:inherit} button{cursor:pointer}
+    .wrap{max-width:980px;margin:auto;padding:18px 14px 44px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 2px 18px;margin-bottom:18px}
+    .brand{font-weight:900;letter-spacing:.18em;font-size:clamp(20px,4vw,28px)} .sub{color:var(--muted);font-size:11px;letter-spacing:.12em;margin-top:2px}
+    .status{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 14px}
+    .round{font-size:13px;color:var(--muted)} .round strong{color:var(--text);font-size:19px;margin-left:5px}
+    .scores{display:flex;gap:8px;align-items:center}.score{background:#171717;border:1px solid var(--line);padding:7px 10px;border-radius:9px;font-size:12px;color:var(--muted)}.score b{color:var(--text);font-size:15px;margin-left:5px}
+    .players{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+    .player h2{font-size:18px;letter-spacing:.05em;margin:0 0 12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .stat{background:var(--panel2);border-radius:9px;padding:9px 7px;text-align:center}
+    .stat span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+    .stat strong{display:block;font-size:25px;line-height:1.25;margin-top:3px;font-variant-numeric:tabular-nums}
+    .lc{margin-top:9px;border:1px solid #51452d;background:#211d14;color:var(--gold);padding:7px 9px;border-radius:8px;font-size:11px;display:flex;justify-content:space-between;gap:6px}
+    .lc.inactive{border-color:var(--line);background:#181818;color:var(--muted)}
+    .player-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+    .section{margin-top:15px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .section h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#d8d8d8}
+    .potbank{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .bigstat{background:var(--panel2);border-radius:10px;padding:12px}
+    .bigstat span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+    .bigstat strong{font-size:28px;font-variant-numeric:tabular-nums}
+    .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .actions button,.player-actions button,.toolbar button,.modal button{border:1px solid var(--line);background:#242424;color:var(--text);border-radius:9px;padding:10px 9px;min-height:42px}
+    button.primary{background:#eee;color:#111;border-color:#eee;font-weight:750}
+    button.danger{border-color:#653434;color:#f0b1b1;background:#281919}
+    button:disabled{opacity:.34;cursor:not-allowed}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .toolbar button{flex:1}
+    .hint{font-size:12px;color:var(--muted);margin:9px 0 0}
+    .history{max-height:220px;overflow:auto;font-size:12px;color:#bbb}
+    .history p{margin:0;padding:7px 0;border-bottom:1px solid #292929}
+    .empty{color:var(--muted);font-style:italic}
+    .overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+    .overlay.show{display:flex}.modal{width:min(440px,100%);background:#171717;border:1px solid #444;border-radius:14px;padding:18px;box-shadow:0 20px 80px #000}
+    .modal h3{margin:0 0 8px}.modal p{color:#bbb;font-size:13px}.modal label{display:block;color:#bbb;font-size:12px;margin:12px 0 5px}
+    .modal select,.modal input{width:100%;background:#090909;color:#fff;border:1px solid #444;border-radius:8px;padding:11px}
+    .modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}
+    .notice{padding:10px;border:1px solid #5a4b2b;background:#211d14;color:#dfc98f;border-radius:9px;font-size:12px;margin-top:10px}
+    @media(max-width:560px){.wrap{padding:13px 10px 30px}.player{padding:10px}.player h2{font-size:16px}.stat{padding:8px 3px}.stat strong{font-size:21px}.stat span{font-size:9px}.player-actions{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}.scores{gap:4px}.score{padding:6px 7px}.topline{align-items:flex-start}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="brand">BLACK JACKET</div><div class="sub">CONTROLE DE PARTIDA</div></div>
+    <div class="status" id="status">Não iniciada</div>
+  </header>
+  <div class="topline">
+    <div class="round">Rodada<strong id="round">—</strong></div>
+    <div class="scores">
+      <div class="score">AURORA <b id="winsA">0</b></div>
+      <div class="score">LEWIS <b id="winsL">0</b></div>
+    </div>
+  </div>
+  <main>
+    <div class="players">
+      <section class="player">
+        <h2>AURORA</h2>
+        <div class="stats">
+          <div class="stat"><span>Moedas</span><strong id="coinsA">0</strong></div>
+          <div class="stat"><span>Capas</span><strong id="sleevesA">0</strong></div>
+          <div class="stat"><span>Manipulação</span><strong id="manipA">0/3</strong></div>
+        </div>
+        <div class="lc inactive" id="lcA"><span>ÚLTIMA CHANCE</span><b>Não disponível</b></div>
+        <div class="player-actions">
+          <button id="sleeveA" onclick="buySleeve('A')">Comprar capa</button>
+          <button id="manipA1" onclick="manipulate('A',1)">Manipular 1 carta</button>
+          <button id="manipA2" onclick="manipulate('A',2)">Manipular 2 cartas</button>
+          <button id="manipA3" onclick="manipulate('A',3)">Manipular 3 cartas</button>
+        </div>
+      </section>
+      <section class="player">
+        <h2>LEWIS</h2>
+        <div class="stats">
+          <div class="stat"><span>Moedas</span><strong id="coinsL">0</strong></div>
+          <div class="stat"><span>Capas</span><strong id="sleevesL">0</strong></div>
+          <div class="stat"><span>Manipulação</span><strong id="manipL">0/3</strong></div>
+        </div>
+        <div class="lc inactive" id="lcL"><span>ÚLTIMA CHANCE</span><b>Não disponível</b></div>
+        <div class="player-actions">
+          <button id="sleeveL" onclick="buySleeve('L')">Comprar capa</button>
+          <button id="manipL1" onclick="manipulate('L',1)">Manipular 1 carta</button>
+          <button id="manipL2" onclick="manipulate('L',2)">Manipular 2 cartas</button>
+          <button id="manipL3" onclick="manipulate('L',3)">Manipular 3 cartas</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h3>Reserva da partida</h3>
+      <div class="potbank">
+        <div class="bigstat"><span>Pote da rodada</span><strong id="pot">0</strong></div>
+        <div class="bigstat"><span>Banco</span><strong id="bank">0</strong></div>
+      </div>
+      <p class="hint" id="potHint">As moedas apostadas nesta rodada aparecem aqui. A Última Chance física não tem valor numérico.</p>
+    </section>
+
+    <section class="section">
+      <h3>Rodada</h3>
+      <div class="actions">
+        <button class="primary" id="start" onclick="startGame()">Iniciar partida</button>
+        <button id="nextRound" onclick="startRound()" disabled>Iniciar próxima rodada</button>
+        <button onclick="resolveRound('A')" id="winA" disabled>Aurora venceu</button>
+        <button onclick="resolveRound('L')" id="winL" disabled>Lewis venceu</button>
+        <button onclick="resolveRound('T')" id="tie" disabled>Empate</button>
+        <button onclick="intercept('A')" id="interA" disabled>Aurora intercepta</button>
+        <button onclick="intercept('L')" id="interL" disabled>Lewis intercepta</button>
+      </div>
+      <p class="hint">A rodada começa automaticamente com a contribuição de 2 moedas (ou 1, se for a última moeda disponível) de cada jogador que tiver moedas.</p>
+    </section>
+
+    <section class="section">
+      <h3>Disputa do banco</h3>
+      <div class="actions">
+        <button id="dispute" onclick="beginDispute()" disabled>Iniciar disputa (banco ≥ 10)</button>
+        <button id="joker" onclick="setJoker()" disabled>Registrar Coringa</button>
+        <button id="jokerWin" onclick="jokerWins()" disabled>Coringa revelado</button>
+        <button id="challenge" onclick="challengeJoker()" disabled>Contestar com 2 moedas</button>
+        <button id="exact21" onclick="disputeResult('challenger')" disabled>Desafiante fez 21</button>
+        <button id="miss21" onclick="disputeResult('joker')" disabled>Desafiante não fez 21</button>
+        <button id="bankTie" onclick="disputeResult('tie')" disabled>Empate na disputa</button>
+      </div>
+      <p class="hint" id="disputeHint">A disputa é resolvida fisicamente. O aplicativo apenas registra quem venceu.</p>
+    </section>
+
+    <section class="section">
+      <h3>Histórico</h3>
+      <div class="history" id="history"><p class="empty">Nenhuma ação registrada.</p></div>
+    </section>
+
+    <div class="toolbar">
+      <button onclick="undo()" id="undo" disabled>Desfazer última ação</button>
+      <button onclick="nextGame()" id="nextGame" disabled>Próxima partida</button>
+      <button class="danger" onclick="confirmReset()">Zerar tudo</button>
+    </div>
+  </main>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle">Confirmar</h3><p id="modalText"></p>
+    <div id="modalFields"></div>
+    <div class="modal-actions"><button onclick="closeModal()">Cancelar</button><button class="primary" id="modalConfirm">Confirmar</button></div>
+  </div>
+</div>
+<script>
+const freshPlayer=()=>({coins:0,sleeves:0,lc:'none',manip:0,eliminated:false});
+const freshState=()=>({started:false,over:false,round:0,A:freshPlayer(),L:freshPlayer(),pot:0,bank:0,roundOpen:false,dispute:null,winsA:0,winsL:0,history:[],undo:[]});
+let s=freshState(), pendingAction=null;
+const $=id=>document.getElementById(id);
+const name=p=>p==='A'?'Aurora':'Lewis';
+const clone=o=>JSON.parse(JSON.stringify(o));
+function snapshot(){const old=clone(s);old.undo=[];s.undo.push(old);if(s.undo.length>60)s.undo.shift();}
+function log(msg){s.history.unshift({msg,round:s.round});}
+function act(fn){if(!s.started||s.over)return; snapshot();fn(); render();}
+function startGame(){if(s.started)return;snapshot();s.started=true;s.A.coins=10;s.L.coins=10;log('Partida iniciada: 10 moedas e 1 Última Chance para cada jogador.');s.A.lc='available';s.L.lc='available';s.round=0;startRoundCore();render();}
+function startRoundCore(){
+  if(!s.started||s.over||s.roundOpen||s.dispute)return;
+  s.round++;s.roundOpen=true;s.A.manip=0;s.L.manip=0;
+  for(const p of ['A','L']){
+    const pl=s[p];
+    if(pl.coins===0 && pl.lc==='available'){pl.lc='active';log(name(p)+' ativou a Última Chance.');}
+    const bet=pl.coins>=2?2:pl.coins===1?1:0;
+    pl.coins-=bet;s.pot+=bet;
+    if(bet)log(name(p)+' contribuiu '+bet+' moeda(s) para o pote.');
+  }
+  log('Rodada '+s.round+' iniciada.');
+}
+function startRound(){act(()=>startRoundCore());}
+function buySleeve(p){act(()=>{const pl=s[p],cost=pl.sleeves===0?1:2;if(!s.roundOpen||pl.sleeves>=2||pl.coins<cost)return;pl.coins-=cost;s.pot+=cost;pl.sleeves++;log(name(p)+' comprou uma capa por '+cost+' moeda(s).');});}
+function spendCard(p){const pl=s[p];if(!s.roundOpen||pl.sleeves<1)return;act(()=>{pl.sleeves--;log(name(p)+' usou uma capa.');});}
+function manipulate(p,n){act(()=>{const pl=s[p];if(!s.roundOpen||pl.coins<n||pl.manip+n>3)return;pl.coins-=n;s.pot+=n;pl.manip+=n;log(name(p)+' pagou '+n+' moeda(s) para manipular '+n+' carta(s).');});}
+function intercept(p){act(()=>{const other=p==='A'?'L':'A';if(!s.roundOpen||s[p].coins<3||s[other].sleeves<1)return;s[p].coins-=3;s.pot+=3;s[other].sleeves--;log(name(p)+' pagou 3 moedas e interceptou uma capa de '+name(other)+'.');});}
+function resolveRound(winner){
+  act(()=>{
+    if(!s.roundOpen||s.dispute)return;
+    if(winner==='T'){s.roundOpen=false;log('Rodada '+s.round+' empatada. Pote e Última Chance permanecem para a próxima rodada.');return;}
+    const loser=winner==='A'?'L':'A';
+    const pot=s.pot, winnerShare=Math.ceil(pot/2), bankShare=Math.floor(pot/2);
+    s[winner].coins+=winnerShare;s.bank+=bankShare;s.pot=0;s.roundOpen=false;
+    log(name(winner)+' venceu a rodada: recebeu '+winnerShare+' moeda(s); '+bankShare+' foi(ram) para o banco.');
+    // A Last Chance is only resolved for its holder, never for both players.
+    for(const p of ['A','L']){
+      if(s[p].lc==='active'){
+        if(p===winner){s[p].lc='resolved';log(name(p)+' venceu enquanto sua Última Chance estava ativa e sobreviveu.');}
+        else {s[p].lc='lost';s[p].eliminated=true;log(name(p)+' perdeu a Última Chance e foi eliminado.');}
+      }
+    }
+    if(s.A.eliminated||s.L.eliminated){s.over=true;const matchWinner=s.A.eliminated?'L':'A';if(matchWinner==='A')s.winsA++;else s.winsL++;log(name(matchWinner)+' venceu a partida.');}
+  });
+}
+function beginDispute(){act(()=>{if(s.bank<10||s.dispute||s.over)return;s.dispute={prize:s.bank,joker:null,challenger:null,stage:'joker'};s.bank=0;s.roundOpen=false;log('Disputa do banco iniciada com prêmio de '+s.dispute.prize+' moedas.');});}
+function setJoker(){openChoice('Quem está com o Coringa?','Selecione quem está com o Coringa.',[['A','Aurora'],['L','Lewis']],v=>act(()=>{if(!s.dispute||s.dispute.stage!=='joker')return;s.dispute.joker=v;s.dispute.stage='reveal';log(name(v)+' foi registrado como portador do Coringa.');}));}
+function jokerWins(){act(()=>{if(!s.dispute||s.dispute.stage!=='reveal'||!s.dispute.joker)return;const p=s.dispute.joker;s[p].coins+=s.dispute.prize;log('Coringa revelado: '+name(p)+' recebeu '+s.dispute.prize+' moedas.');s.dispute=null;});}
+function challengeJoker(){openChoice('Quem vai contestar?','O desafiante paga 2 moedas ao banco antes de tentar fazer exatamente 21.',[['A','Aurora'],['L','Lewis']],p=>act(()=>{if(!s.dispute||s.dispute.stage!=='reveal'||p===s.dispute.joker||s[p].coins<2)return;s[p].coins-=2;s.bank+=2;s.dispute.challenger=p;s.dispute.stage='result';log(name(p)+' pagou 2 moedas ao banco e contestou o Coringa.');}));}
+function disputeResult(result){act(()=>{if(!s.dispute||s.dispute.stage!=='result')return;const d=s.dispute;if(result==='tie'){s.bank+=d.prize;log('Disputa empatada: prêmio devolvido ao banco.');}else{const p=result==='challenger'?d.challenger:d.joker;s[p].coins+=d.prize;log((result==='challenger'?'Desafiante fez exatamente 21. ':'Desafiante não fez 21. ')+name(p)+' recebeu '+d.prize+' moedas.');}s.dispute=null;});}
+function nextGame(){if(!s.over)return;const a=s.winsA,l=s.winsL;snapshot();s=freshState();s.winsA=a;s.winsL=l;s.started=true;s.A.coins=10;s.L.coins=10;s.A.lc='available';s.L.lc='available';log('Nova partida iniciada. Placar mantido.');startRoundCore();render();}
+function undo(){if(!s.undo.length)return;const stack=s.undo;const prev=stack.pop();prev.undo=stack;s=prev;render();}
+function confirmReset(){openConfirm('Zerar tudo?','Isso apaga a partida atual, o histórico e o placar acumulado.',()=>{s=freshState();render();});}
+function openConfirm(title,msg,fn){$('modalTitle').textContent=title;$('modalText').textContent=msg;$('modalFields').innerHTML='';$('modalConfirm').onclick=()=>{closeModal();fn();};$('overlay').classList.add('show');}
+function openChoice(title,msg,options,fn){$('modalTitle').textContent=title;$('modalText').textContent=msg;const sel=document.createElement('select');sel.id='choice';for(const [v,t] of options){const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o);}$('modalFields').innerHTML='<label>Jogador</label>';$('modalFields').append(sel);$('modalConfirm').onclick=()=>{const v=sel.value;closeModal();fn(v);};$('overlay').classList.add('show');}
+function closeModal(){$('overlay').classList.remove('show');}
+function render(){
+  for(const p of ['A','L']){
+    const pl=s[p];$('coins'+p).textContent=pl.coins;$('sleeves'+p).textContent=pl.sleeves;$('manip'+p).textContent=pl.manip+'/3';
+    const lc=$('lc'+p);lc.className='lc'+(pl.lc==='available'||pl.lc==='active'?'':' inactive');
+    const labels={none:'Não disponível',available:'Disponível',active:'ATIVA NA MESA',resolved:'Resolvida',lost:'Perdida'};
+    lc.innerHTML='<span>ÚLTIMA CHANCE</span><b>'+labels[pl.lc]+'</b>';
+    $('sleeve'+p).disabled=!s.roundOpen||pl.sleeves>=2||pl.coins<(pl.sleeves===0?1:2)||s.over;
+    for(let n=1;n<=3;n++)$('manip'+p+n).disabled=!s.roundOpen||pl.coins<n||pl.manip+n>3||s.over;
+  }
+  $('round').textContent=s.round||'—';$('winsA').textContent=s.winsA;$('winsL').textContent=s.winsL;$('pot').textContent=s.pot;$('bank').textContent=s.bank;
+  $('status').textContent=s.over?'Partida encerrada':s.dispute?'Disputa do banco':s.roundOpen?'Em andamento':s.started?'Rodada encerrada':'Não iniciada';
+  $('start').disabled=s.started;$('start').textContent=s.started?'Partida iniciada':'Iniciar partida';
+  $('nextRound').disabled=!s.started||s.over||s.roundOpen||!!s.dispute;
+  $('winA').disabled=!s.roundOpen||s.over;$('winL').disabled=!s.roundOpen||s.over;$('tie').disabled=!s.roundOpen||s.over;
+  $('interA').disabled=!s.roundOpen||s.A.coins<3||s.L.sleeves<1||s.over;$('interL').disabled=!s.roundOpen||s.L.coins<3||s.A.sleeves<1||s.over;
+  $('dispute').disabled=s.bank<10||!!s.dispute||s.over;$('joker').disabled=!s.dispute||s.dispute.stage!=='joker';$('jokerWin').disabled=!s.dispute||s.dispute.stage!=='reveal'||!s.dispute.joker;
+  $('challenge').disabled=!s.dispute||s.dispute.stage!=='reveal'||!s.dispute.joker||s.A.coins<2&&s.L.coins<2;
+  $('exact21').disabled=!s.dispute||s.dispute.stage!=='result';$('miss21').disabled=!s.dispute||s.dispute.stage!=='result';$('bankTie').disabled=!s.dispute||s.dispute.stage!=='result';
+  $('disputeHint').textContent=!s.dispute?'A disputa é resolvida fisicamente. O aplicativo apenas registra quem venceu.':s.dispute.stage==='joker'?'Registre quem está com o Coringa.':s.dispute.stage==='reveal'?'Se o Coringa for revelado, ele vence. Caso contrário, o oponente pode contestar pagando 2 moedas.':'Registre o resultado físico da tentativa de fazer exatamente 21.';
+  $('undo').disabled=!s.undo.length;$('nextGame').disabled=!s.over;
+  $('history').innerHTML=s.history.length?s.history.map(x=>'<p>R'+x.round+' · '+escapeHtml(x.msg)+'</p>').join(''):'<p class="empty">Nenhuma ação registrada.</p>';
+}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>

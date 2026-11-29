@@ -1,0 +1,18 @@
+{
+  "name": "BLACK JACKET",
+  "short_name": "BLACK JACKET",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "description": "Contador de partidas BLACK JACKET",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
