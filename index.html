@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -38,7 +39,8 @@ button.primary{background:#eee;color:#111;border-color:#eee;font-weight:750}butt
 </div>
 <section class="section"><h3>Reserva da partida</h3><div class="potbank"><div class="bigstat"><span>Pote da rodada</span><strong id="pot">0</strong></div><div class="bigstat"><span>Banco</span><strong id="bank">0</strong></div></div><p class="hint">As moedas apostadas nesta rodada aparecem aqui. A Última Chance física não tem valor numérico.</p></section>
 <section class="section"><h3>Rodada</h3><div class="actions"><button class="primary" id="start" onclick="startGame()">Iniciar partida</button><button id="nextRound" onclick="startRound()" disabled>Iniciar próxima rodada</button><button onclick="resolveRound('A')" id="winA" disabled>Aurora venceu</button><button onclick="resolveRound('L')" id="winL" disabled>Lewis venceu</button><button onclick="resolveRound('T')" id="tie" disabled>Empate</button><button onclick="intercept('A')" id="interA" disabled>Aurora intercepta</button><button onclick="intercept('L')" id="interL" disabled>Lewis intercepta</button></div><p class="hint">A rodada começa automaticamente com a contribuição de 2 moedas (ou 1, se for a última moeda disponível) de cada jogador que tiver moedas.</p></section>
-<section class="section"><h3>Disputa do banco</h3><div class="actions"><button id="dispute" onclick="beginDispute()" disabled>Iniciar disputa (banco ≥ 10)</button><button id="normalA" onclick="disputeNormal('A')" disabled>Aurora venceu</button><button id="normalL" onclick="disputeNormal('L')" disabled>Lewis venceu</button><button id="normalTie" onclick="disputeNormal('tie')" disabled>Empate</button></div><p class="hint" id="disputeHint">Inicie a disputa quando o banco atingir 10 moedas ou mais. Depois, registre o resultado da disputa física.</p></section>\n<section class="section"><h3>Histórico</h3><div class="history" id="history"><p class="empty">Nenhuma ação registrada.</p></div></section>
+<section class="section"><h3>Disputa do banco</h3><div class="actions"><button id="dispute" onclick="beginDispute()" disabled>Iniciar disputa (banco ≥ 10)</button><button id="challengeCost" onclick="registerJokerChallenge()" disabled>Registrar desafio do Coringa (2 moedas)</button><button id="normalA" onclick="disputeNormal('A')" disabled>Aurora venceu</button><button id="normalL" onclick="disputeNormal('L')" disabled>Lewis venceu</button><button id="normalTie" onclick="disputeNormal('tie')" disabled>Empate</button></div><p class="hint" id="disputeHint">Inicie a disputa quando o banco atingir 10 moedas ou mais. Depois, registre o resultado da disputa física.</p></section>
+<section class="section"><h3>Histórico</h3><div class="history" id="history"><p class="empty">Nenhuma ação registrada.</p></div></section>
 <div class="toolbar"><button onclick="undo()" id="undo" disabled>Desfazer última ação</button><button onclick="nextGame()" id="nextGame" disabled>Próxima partida</button><button class="danger" onclick="confirmReset()">Zerar tudo</button></div>
 </main></div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="modal"><h3 id="modalTitle">Confirmar</h3><p id="modalText"></p><div id="modalFields"></div><div class="modal-actions"><button onclick="closeModal()">Cancelar</button><button class="primary" id="modalConfirm">Confirmar</button></div></div></div>
@@ -63,7 +65,8 @@ s.pot=0;s.roundOpen=false;
 if(loserHasLC){s[loser].lc='lost';s[loser].eliminated=true;s.over=true;if(winner==='A')s.winsA++;else s.winsL++;log(name(loser)+' perdeu a Última Chance e foi eliminado. '+name(winner)+' venceu a partida.');return}
 if(winnerHasLC)log(name(winner)+' permanece na partida com a Última Chance ativa.')
 })}
-function beginDispute(){act(()=>{if(s.bank<10||s.dispute||s.over||s.bankDisputed)return;s.bankDisputed=true;s.dispute={prize:s.bank,stage:'result'};s.bank=0;s.roundOpen=false;log('Disputa do banco iniciada com prêmio de '+s.dispute.prize+' moedas. Registre o resultado quando terminar.')})}
+function beginDispute(){act(()=>{if(s.bank<10||s.dispute||s.over||s.bankDisputed)return;s.bankDisputed=true;s.dispute={prize:s.bank,stage:'result',challenged:false};s.bank=0; s.roundOpen=false;log('Disputa do banco iniciada com prêmio de '+s.dispute.prize+' moedas. Registre o resultado quando terminar.')})}
+function registerJokerChallenge(){if(!s.dispute||s.dispute.challenged)return;const eligible=[];if(s.A.coins>=2)eligible.push(['A','Aurora']);if(s.L.coins>=2)eligible.push(['L','Lewis']);if(!eligible.length)return;openChoice('Quem desafiou o Coringa?','O desafiante paga 2 moedas, que são adicionadas ao banco.',eligible,p=>act(()=>{if(!s.dispute||s.dispute.challenged||s[p].coins<2)return;s[p].coins-=2;s.bank+=2;s.dispute.challenged=true;log(name(p)+' desafiou o Coringa e pagou 2 moedas, adicionadas ao banco.')}))}
 function disputeNormal(result){act(()=>{if(!s.dispute||s.dispute.stage!=='result')return;const d=s.dispute;if(result==='tie'){s.bank+=d.prize;log('Disputa do banco empatada. O prêmio de '+d.prize+' moedas retornou ao banco.')}else{s[result].coins+=d.prize;log(name(result)+' venceu a disputa do banco e recebeu '+d.prize+' moedas.')}s.dispute=null})}
 function nextGame(){if(!s.over)return;const a=s.winsA,l=s.winsL;s=freshState();s.winsA=a;s.winsL=l;s.started=true;s.A.coins=10;s.L.coins=10;s.A.lc='available';s.L.lc='available';log('Nova partida iniciada. Placar mantido.');startRoundCore();render()}
 function undo(){if(!s.undo.length)return;const stack=s.undo,prev=stack.pop();prev.undo=stack;s=prev;render()}
@@ -76,10 +79,11 @@ $('round').textContent=s.round||'—';$('winsA').textContent=s.winsA;$('winsL').
 $('start').disabled=s.started;$('start').textContent=s.started?'Partida iniciada':'Iniciar partida';$('nextRound').disabled=!s.started||s.over||s.roundOpen||!!s.dispute;$('winA').disabled=!s.roundOpen||s.over;$('winL').disabled=!s.roundOpen||s.over;$('tie').disabled=!s.roundOpen||s.over;
 $('interA').disabled=!s.roundOpen||s.A.coins<3||s.L.sleeves<1||s.over;$('interL').disabled=!s.roundOpen||s.L.coins<3||s.A.sleeves<1||s.over;
 $('dispute').disabled=s.bank<10||!!s.dispute||s.over||s.bankDisputed;
+$('challengeCost').disabled=!s.dispute||s.dispute.stage!=='result'||s.dispute.challenged||(s.A.coins<2&&s.L.coins<2);
 $('normalA').disabled=!s.dispute||s.dispute.stage!=='result';
 $('normalL').disabled=!s.dispute||s.dispute.stage!=='result';
 $('normalTie').disabled=!s.dispute||s.dispute.stage!=='result';
-$('disputeHint').textContent=!s.dispute?'Inicie a disputa quando o banco atingir 10 moedas ou mais. Depois, registre o resultado da disputa física.':'Disputa em andamento: prêmio de '+s.dispute.prize+' moedas. Registre quem venceu ou se houve empate.';
+$('disputeHint').textContent=!s.dispute?'Inicie a disputa quando o banco atingir 10 moedas ou mais. Depois, registre o resultado da disputa física.':'Disputa em andamento: prêmio de '+s.dispute.prize+' moedas. O desafio do Coringa é opcional e pode ser registrado uma vez; depois, registre o resultado.';
 $('undo').disabled=!s.undo.length;$('nextGame').disabled=!s.over;$('history').innerHTML=s.history.length?s.history.map(x=>'<p>R'+x.round+' · '+escapeHtml(x.msg)+'</p>').join(''):'<p class="empty">Nenhuma ação registrada.</p>'}
 function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
