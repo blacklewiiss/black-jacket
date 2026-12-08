@@ -23,11 +23,9 @@
 .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.actions button,.player-actions button,.toolbar button,.modal button{border:1px solid var(--line);background:#242424;color:var(--text);border-radius:9px;padding:10px 9px;min-height:42px}
 button.primary{background:#eee;color:#111;border-color:#eee;font-weight:750}button.danger{border-color:#653434;color:#f0b1b1;background:#281919}button:disabled{opacity:.34;cursor:not-allowed}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.toolbar button{flex:1}.hint{font-size:12px;color:var(--muted);margin:9px 0 0}.history{max-height:220px;overflow:auto;font-size:12px;color:#bbb}.history p{margin:0;padding:7px 0;border-bottom:1px solid #292929}.empty{color:var(--muted);font-style:italic}
-.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.overlay.show{display:flex}.modal{width:min(440px,100%);background:#171717;border:1px solid #444;border-radius:14px;padding:18px;box-shadow:0 20px 80px #000}.modal h3{margin:0 0 8px}.modal p{color:#bbb;font-size:13px}.modal label{display:block;color:#bbb;font-size:12px;margin:12px 0 5px}.modal select{width:100%;background:#090909;color:#fff;border:1px solid #444;border-radius:8px;padding:11px}.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}
+.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.overlay.show{display:flex}.modal{width:min(440px,100%);background:#171717;border:1px solid #444;border-radius:14px;padding:18px;box-shadow:0 20px 80px #000}.modal h3{margin:0 0 8px}.modal p{color:#bbb;font-size:13px;white-space:pre-line;line-height:1.55}.modal label{display:block;color:#bbb;font-size:12px;margin:12px 0 5px}.modal select{width:100%;background:#090909;color:#fff;border:1px solid #444;border-radius:8px;padding:11px}.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}
 @media(max-width:560px){.wrap{padding:13px 10px 30px}.player{padding:10px}.player h2{font-size:16px}.stat{padding:8px 3px}.stat strong{font-size:21px}.stat span{font-size:9px}.player-actions{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}.scores{gap:4px}.score{padding:6px 7px}.topline{align-items:flex-start}}
-
 .suit-label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 5px}.suit-select{width:100%;background:#090909;color:#fff;border:1px solid #444;border-radius:8px;padding:9px;margin-bottom:10px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat strong{font-size:21px}.player-actions{grid-template-columns:1fr 1fr}.player-actions button[hidden]{display:none!important}.player .hint{min-height:34px}@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.player-actions{grid-template-columns:1fr}.stat strong{font-size:21px}}
-
 .info{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;padding:0;margin-left:3px;border:1px solid #555;border-radius:50%;background:transparent;color:#aaa;font-size:10px;line-height:1;vertical-align:middle}
 .info:active{background:#333}.player h2{margin-bottom:8px}.suit-select{padding:7px;margin-bottom:7px}.player{padding:9px}.stats{gap:5px}.stat{padding:6px 3px}.stat span,.bigstat span{font-size:9px}.stat strong{font-size:19px}.lc{margin-top:6px;padding:5px 7px;font-size:10px}.player-actions{gap:5px;margin-top:7px}.player-actions button{padding:6px 4px;min-height:34px;font-size:11px;line-height:1.2}.player .hint{display:none}.section{margin-top:8px;padding:9px}.section h3{margin-bottom:7px}.bigstat{padding:8px}.bigstat strong{font-size:23px}.actions{gap:5px}.actions button{min-height:36px;padding:6px 4px;font-size:11px}details.section summary{cursor:pointer;color:#ddd;font-size:12px;letter-spacing:.08em;text-transform:uppercase;list-style:none}details.section summary::-webkit-details-marker{display:none}details.section summary:after{content:'＋';float:right;color:#999}details.section[open] summary:after{content:'−'}
 @media(max-width:560px){.wrap{padding:8px 7px 22px}.players{gap:6px}.player{padding:7px}.player h2{font-size:15px}.stats{gap:4px}.stat strong{font-size:18px}.player-actions{grid-template-columns:1fr 1fr}.player-actions button{font-size:10px;min-height:32px}.actions{grid-template-columns:repeat(3,minmax(0,1fr))}.actions button{font-size:10px}.section{margin-top:7px;padding:8px}.bigstat strong{font-size:22px}.scores{gap:4px}.score{padding:6px 7px}}
@@ -41,11 +39,11 @@ button.primary{background:#eee;color:#111;border-color:#eee;font-weight:750}butt
 <div class="players">
 <section class="player">
   <h2>AURORA</h2>
-  <label class="suit-label" for="suitA">Naipe <button class="info" onclick="showInfo('naipe')" aria-label="Informações sobre naipes">ⓘ</button></label><select class="suit-select" id="suitA" onchange="selectSuit('A',this.value)"><option value="">Escolher naipe</option><option value="spades">♠ Espadas</option><option value="hearts">♥ Copas</option><option value="diamonds">♦ Ouros</option><option value="clubs">♣ Paus</option></select>
+  <label class="suit-label" for="suitA">Naipe <button class="info" onclick="showSuitInfo('A')" aria-label="Informações sobre os poderes de Aurora">ⓘ</button></label><select class="suit-select" id="suitA" onchange="selectSuit('A',this.value)"><option value="">Escolher naipe</option><option value="spades">♠ Espadas</option><option value="hearts">♥ Copas</option><option value="diamonds">♦ Ouros</option><option value="clubs">♣ Paus</option></select>
   <div class="stats">
     <div class="stat"><span>Moedas <button class="info" onclick="showInfo('moedas')" aria-label="Informações sobre moedas">ⓘ</button></span><strong id="coinsA">0</strong></div>
     <div class="stat"><span>Manga <button class="info" onclick="showInfo('manga')" aria-label="Informações sobre a manga">ⓘ</button></span><strong id="sleevesA">0/2</strong></div>
-    <div class="stat"><span>Mesa <button class="info" onclick="showInfo('mesa')" aria-label="Informações sobre a mesa">ⓘ</button></span><strong id="tableA">2</strong></div>
+    <div class="stat"><span>Mesa <button class="info" onclick="showInfo('mesa')" aria-label="Informações sobre a mesa">ⓘ</button></span><strong id="tableA">5</strong></div>
     <div class="stat"><span id="abilityLabelA">Poder <button class="info" onclick="showInfo('poderes')" aria-label="Informações sobre poderes">ⓘ</button></span><strong id="abilityCountA">0/1</strong></div>
   </div>
   <div class="lc inactive" id="lcA"><span>ÚLTIMA CHANCE <button class="info" onclick="showInfo('ultima')" aria-label="Informações sobre Última Chance">ⓘ</button></span><b>Não disponível</b></div>
@@ -54,16 +52,16 @@ button.primary{background:#eee;color:#111;border-color:#eee;font-weight:750}butt
     <button id="removeSleeveA" onclick="removeSleeve('A')">Retirar</button>
     <button id="paidA" onclick="usePaid('A')">Poder pago</button><button id="forcedBetA" onclick="forcedBet('A')" hidden>Aposta +2 · 7♦</button>
     <button id="heritageA" onclick="useHeritage('A')">Herança</button>
-    <button id="blackjackA" onclick="registerBlackjack('A')">1º Black Jack</button><button class="info" onclick="showInfo('blackjack')" aria-label="Informações sobre expansão">ⓘ</button>
+    <button id="blackjackA" onclick="registerBlackjack('A')">1º Black Jack</button>
   </div>
 </section>
 <section class="player">
   <h2>LEWIS</h2>
-  <label class="suit-label" for="suitL">Naipe <button class="info" onclick="showInfo('naipe')" aria-label="Informações sobre naipes">ⓘ</button></label><select class="suit-select" id="suitL" onchange="selectSuit('L',this.value)"><option value="">Escolher naipe</option><option value="spades">♠ Espadas</option><option value="hearts">♥ Copas</option><option value="diamonds">♦ Ouros</option><option value="clubs">♣ Paus</option></select>
+  <label class="suit-label" for="suitL">Naipe <button class="info" onclick="showSuitInfo('L')" aria-label="Informações sobre os poderes de Lewis">ⓘ</button></label><select class="suit-select" id="suitL" onchange="selectSuit('L',this.value)"><option value="">Escolher naipe</option><option value="spades">♠ Espadas</option><option value="hearts">♥ Copas</option><option value="diamonds">♦ Ouros</option><option value="clubs">♣ Paus</option></select>
   <div class="stats">
     <div class="stat"><span>Moedas <button class="info" onclick="showInfo('moedas')" aria-label="Informações sobre moedas">ⓘ</button></span><strong id="coinsL">0</strong></div>
     <div class="stat"><span>Manga <button class="info" onclick="showInfo('manga')" aria-label="Informações sobre a manga">ⓘ</button></span><strong id="sleevesL">0/2</strong></div>
-    <div class="stat"><span>Mesa <button class="info" onclick="showInfo('mesa')" aria-label="Informações sobre a mesa">ⓘ</button></span><strong id="tableL">2</strong></div>
+    <div class="stat"><span>Mesa <button class="info" onclick="showInfo('mesa')" aria-label="Informações sobre a mesa">ⓘ</button></span><strong id="tableL">5</strong></div>
     <div class="stat"><span id="abilityLabelL">Poder <button class="info" onclick="showInfo('poderes')" aria-label="Informações sobre poderes">ⓘ</button></span><strong id="abilityCountL">0/1</strong></div>
   </div>
   <div class="lc inactive" id="lcL"><span>ÚLTIMA CHANCE <button class="info" onclick="showInfo('ultima')" aria-label="Informações sobre Última Chance">ⓘ</button></span><b>Não disponível</b></div>
@@ -72,7 +70,7 @@ button.primary{background:#eee;color:#111;border-color:#eee;font-weight:750}butt
     <button id="removeSleeveL" onclick="removeSleeve('L')">Retirar</button>
     <button id="paidL" onclick="usePaid('L')">Poder pago</button><button id="forcedBetL" onclick="forcedBet('L')" hidden>Aposta +2 · 7♦</button>
     <button id="heritageL" onclick="useHeritage('L')">Herança</button>
-    <button id="blackjackL" onclick="registerBlackjack('L')">1º Black Jack</button><button class="info" onclick="showInfo('blackjack')" aria-label="Informações sobre expansão">ⓘ</button>
+    <button id="blackjackL" onclick="registerBlackjack('L')">1º Black Jack</button>
   </div>
 </section>
 </div>
@@ -84,7 +82,7 @@ button.primary{background:#eee;color:#111;border-color:#eee;font-weight:750}butt
 <div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="modal"><h3 id="modalTitle">Confirmar</h3><p id="modalText"></p><div id="modalFields"></div><div class="modal-actions"><button onclick="closeModal()">Cancelar</button><button class="primary" id="modalConfirm">Confirmar</button></div></div></div>
 <script>
 const SUITS={spades:{label:'♠ Espadas',paid:'Descarte',cost:3,limit:1},hearts:{label:'♥ Copas',paid:'Retaliação',cost:3,limit:1},diamonds:{label:'♦ Ouros',paid:'Inspeção',cost:3,limit:1},clubs:{label:'♣ Paus',paid:'Sobreposição',cost:1,limit:3}};
-const freshPlayer=()=>({coins:0,sleeves:0,maxSleeves:2,tableSlots:2,suit:'',lc:'none',paidUsed:0,overlaps:0,forcedBetUsed:false,heritageUsed:false,blackjackExpansionUsed:false,eliminated:false});
+const freshPlayer=()=>({coins:0,sleeves:0,maxSleeves:2,tableSlots:5,suit:'',lc:'none',paidUsed:0,overlaps:0,forcedBetUsed:false,heritageUsed:false,blackjackExpansionUsed:false,eliminated:false});
 const freshState=()=>({started:false,over:false,round:0,A:freshPlayer(),L:freshPlayer(),pot:0,bank:0,roundOpen:false,roundWinner:null,dispute:null,bankDisputed:false,winsA:0,winsL:0,history:[],undo:[]});
 let s=freshState();const $=id=>document.getElementById(id),name=p=>p==='A'?'Aurora':'Lewis',other=p=>p==='A'?'L':'A',clone=o=>JSON.parse(JSON.stringify(o));
 function snapshot(){const old=clone(s);old.undo=[];s.undo.push(old);if(s.undo.length>80)s.undo.shift()}
@@ -96,7 +94,7 @@ function startRoundCore(){if(!s.started||s.over||s.roundOpen||s.dispute)return;s
 function startRound(){act(startRoundCore)}
 function buySleeve(p){act(()=>{const pl=s[p],cost=pl.sleeves===0?1:2;if(!s.roundOpen||pl.sleeves>=pl.maxSleeves||pl.coins<cost)return;pl.coins-=cost;s.pot+=cost;pl.sleeves++;log(name(p)+' guardou uma carta na manga por '+cost+' moeda(s).')})}
 function removeSleeve(p){act(()=>{const pl=s[p];if(!s.roundOpen||pl.sleeves<1)return;pl.sleeves--;log(name(p)+' retirou uma carta da manga. Quantidade atual: '+pl.sleeves+'.')})}
-function forcedBet(p){act(()=>{const pl=s[p],op=s[other(p)];if(!s.roundOpen||pl.suit!=='diamonds'||pl.forcedBetUsed||op.coins<2)return;op.coins-=2;s.pot+=2;pl.forcedBetUsed=true;log(name(p)+' ativou Aposta Forçada (7♦): '+name(other(p))+' colocou 2 moedas extras na aposta da rodada.')})}
+function forcedBet(p){act(()=>{const pl=s[p],op=s[other(p)];if(!s.roundOpen||pl.suit!=='diamonds'||pl.forcedBetUsed||op.coins<2)return;op.coins-=2;s.pot+=1;pl.coins+=1;pl.forcedBetUsed=true;log(name(p)+' ativou Aposta Forçada (7♦): '+name(other(p))+' pagou 2 moedas extras; 1 foi para o pote e 1 para '+name(p)+'.')})}
 function usePaid(p){act(()=>{const pl=s[p],cfg=SUITS[pl.suit];if(!s.roundOpen||!cfg||pl.coins<cfg.cost||pl.paidUsed>=cfg.limit)return;pl.coins-=cfg.cost;s.pot+=cfg.cost;pl.paidUsed++;if(pl.suit==='clubs')pl.overlaps++;log(name(p)+' usou '+cfg.paid+', pagando '+cfg.cost+' moeda(s), adicionadas ao pote da rodada.'+(pl.suit==='clubs'?' Sobreposições: '+pl.overlaps+'/3.':''))})}
 function useHeritage(p){act(()=>{const pl=s[p];if(s.roundWinner!==p||pl.suit!=='clubs'||pl.overlaps<1||pl.heritageUsed||pl.sleeves>=pl.maxSleeves)return;pl.sleeves++;pl.heritageUsed=true;log(name(p)+' registrou Herança e guardou uma carta da sobreposição na manga.')},true)}
 function registerBlackjack(p){if(!s.roundOpen||s[p].blackjackExpansionUsed||s.over)return;openChoice('Expansão de Black Jack','O primeiro Black Jack libera uma melhoria gratuita e permanente nesta partida.',[['sleeve','+1 espaço na manga'],['table','+1 espaço na mesa']],choice=>act(()=>{const pl=s[p];if(!s.roundOpen||pl.blackjackExpansionUsed)return;pl.blackjackExpansionUsed=true;if(choice==='sleeve')pl.maxSleeves++;else pl.tableSlots++;log(name(p)+' registrou o primeiro Black Jack e recebeu '+(choice==='sleeve'?'+1 espaço na manga.':'+1 espaço na mesa.'))}))}
@@ -106,7 +104,37 @@ function disputeNormal(result){act(()=>{if(!s.dispute||s.dispute.stage!=='result
 function nextGame(){if(!s.over)return;const a=s.winsA,l=s.winsL;s=freshState();s.winsA=a;s.winsL=l;log('Placar mantido. Escolha novamente os naipes para iniciar a próxima partida.');render()}
 function undo(){if(!s.undo.length)return;const stack=s.undo,prev=stack.pop();prev.undo=stack;s=prev;render()}
 function confirmReset(){openConfirm('Zerar tudo?','Isso apaga a partida atual, o histórico e o placar acumulado.',()=>{s=freshState();render()})}
-function showInfo(key){const data={naipe:['Naipes','Cada jogador escolhe um naipe diferente. O naipe define o efeito gratuito do 7 e a habilidade paga.'],moedas:['Moedas','Saldo disponível do jogador. As contribuições e habilidades pagas descontam moedas deste total.'],manga:['Manga','Cartas guardadas fora da mesa. Guardar custa 1 moeda na primeira carta e 2 na segunda. Retirar uma carta não custa moedas.'],mesa:['Espaços na mesa','Número máximo de cartas que o jogador pode manter na mesa. O primeiro Black Jack permite aumentar a manga ou a mesa em 1 espaço.'],poderes:['Poderes','O contador mostra os usos da habilidade paga nesta rodada. O limite é renovado no início da próxima rodada. Os efeitos gratuitos dos 7 não usam este contador.'],ultima:['Última Chance','Quando o jogador chega a zero moedas, a Última Chance pode entrar em jogo. Se vencer com ela ativa, o pote vai inteiro para o banco e ela permanece ativa. Se perder, é eliminado.'],blackjack:['Expansão de Black Jack','Após o primeiro Black Jack da partida, escolha gratuitamente +1 espaço na manga ou +1 espaço na mesa. A melhoria é permanente e só pode ser recebida uma vez por jogador.'],reserva:['Reserva da partida','O Pote representa a aposta da rodada. O Banco é o acumulado reservado, que pode ser disputado quando atingir 10 moedas.'],pote:['Pote da rodada','Reúne as contribuições iniciais e os custos das habilidades pagas, além de moedas colocadas por apostas forçadas. É distribuído ao resolver a rodada.'],banco:['Banco acumulado','Parte do pote destinada à reserva da partida. A disputa fica disponível a partir de 10 moedas e só pode ocorrer uma vez por partida.'],rodada:['Rodada','No início, cada jogador contribui com 2 moedas (ou 1 se tiver apenas uma). Ao final, registre vitória ou empate conforme o resultado físico.'],disputa:['Disputa do banco','Quando o banco alcançar 10 moedas, inicie a disputa e registre o resultado físico: vitória de Aurora, vitória de Lewis ou empate. A disputa só pode ocorrer uma vez por partida.']};const v=data[key]||['Informações',''];$('modalTitle').textContent=v[0];$('modalText').textContent=v[1];$('modalFields').innerHTML='';$('modalConfirm').textContent='Fechar';$('modalConfirm').onclick=closeModal;$('overlay').classList.add('show')}
+function showSuitInfo(p){
+ const descriptions={
+  spades:{
+   title:'♠ Espadas',
+   text:'7♠ — Inversão (gratuito)\nTroca uma carta sua pela carta que ocupa a posição correspondente na mesa adversária. A troca também pode ser feita se uma das posições estiver vazia.\n\nDescarte Forçado (3 moedas · 1 vez por rodada)\nDescarta a carta adversária que ocupa a posição oposta à carta escolhida.'
+  },
+  hearts:{
+   title:'♥ Copas',
+   text:'7♥ — Proteção (gratuito)\nPode ser colocado sobre qualquer carta. Enquanto estiver na mesa, protege toda a sua mesa contra efeitos negativos durante aquela rodada.\n\nSacrifício e Retaliação (3 moedas · 1 vez por rodada)\nRemove uma carta da sua própria mesa para provocar a remoção de uma carta da mesa adversária.'
+  },
+  diamonds:{
+   title:'♦ Ouros',
+   text:'7♦ — Aposta Forçada (gratuito)\nO adversário paga 2 moedas extras: uma vai para o pote da rodada e outra diretamente para o jogador de Ouros.\n\nInspeção (3 moedas · 1 vez por rodada)\nPermite olhar as cartas do próprio baralho ou do baralho adversário.'
+  },
+  clubs:{
+   title:'♣ Paus',
+   text:'7♣ — Ressurgimento (gratuito)\nRecupera uma carta de qualquer pilha de descarte e coloca essa carta diretamente na mesa.\n\nSobreposição (1 moeda · até 3 vezes por rodada)\nColoca uma carta sobre outra carta sua, somando os valores das duas.\n\nHerança (gratuita)\nAo vencer uma rodada depois de usar Sobreposição, escolha uma das cartas envolvidas e guarde-a na manga, se houver espaço.'
+  }
+ };
+ const info=descriptions[s[p].suit]||{
+  title:'Poderes do naipe',
+  text:'Escolha um naipe para consultar seus poderes.'
+ };
+ $('modalTitle').textContent=info.title;
+ $('modalText').textContent=info.text;
+ $('modalFields').innerHTML='';
+ $('modalConfirm').textContent='Fechar';
+ $('modalConfirm').onclick=closeModal;
+ $('overlay').classList.add('show');
+}
+function showInfo(key){const data={naipe:['Naipes','Cada jogador escolhe um naipe diferente. O naipe define o efeito gratuito do 7 e a habilidade paga.'],moedas:['Moedas','Saldo disponível do jogador. As contribuições e habilidades pagas descontam moedas deste total.'],manga:['Manga','Cartas guardadas fora da mesa. Guardar custa 1 moeda na primeira carta e 2 na segunda. Retirar uma carta não custa moedas.'],mesa:['Espaços na mesa','Capacidade inicial de 5 cartas. Após o primeiro Black Jack, o jogador pode escolher gratuitamente +1 espaço na manga ou +1 espaço na mesa. A melhoria é permanente e só pode ser recebida uma vez por jogador.'],poderes:['Poderes','O contador mostra os usos da habilidade paga nesta rodada. O limite é renovado no início da próxima rodada. Os efeitos gratuitos dos 7 não usam este contador.'],ultima:['Última Chance','Quando o jogador chega a zero moedas, a Última Chance pode entrar em jogo. Se vencer com ela ativa, o pote vai inteiro para o banco e ela permanece ativa. Se perder, é eliminado.'],blackjack:['Expansão de Black Jack','Após o primeiro Black Jack da partida, escolha gratuitamente +1 espaço na manga ou +1 espaço na mesa. A melhoria é permanente e só pode ser recebida uma vez por jogador.'],reserva:['Reserva da partida','O Pote representa a aposta da rodada. O Banco é o acumulado reservado, que pode ser disputado quando atingir 10 moedas.'],pote:['Pote da rodada','Reúne as contribuições iniciais e os custos das habilidades pagas, além de moedas colocadas por apostas forçadas. É distribuído ao resolver a rodada.'],banco:['Banco acumulado','Parte do pote destinada à reserva da partida. A disputa fica disponível a partir de 10 moedas e só pode ocorrer uma vez por partida.'],rodada:['Rodada','No início, cada jogador contribui com 2 moedas (ou 1 se tiver apenas uma). Ao final, registre vitória ou empate conforme o resultado físico.'],disputa:['Disputa do banco','Quando o banco alcançar 10 moedas, inicie a disputa e registre o resultado físico: vitória de Aurora, vitória de Lewis ou empate. A disputa só pode ocorrer uma vez por partida.']};const v=data[key]||['Informações',''];$('modalTitle').textContent=v[0];$('modalText').textContent=v[1];$('modalFields').innerHTML='';$('modalConfirm').textContent='Fechar';$('modalConfirm').onclick=closeModal;$('overlay').classList.add('show')}
 function openConfirm(title,msg,fn){$('modalTitle').textContent=title;$('modalText').textContent=msg;$('modalFields').innerHTML='';$('modalConfirm').onclick=()=>{closeModal();fn()};$('overlay').classList.add('show')}
 function openChoice(title,msg,options,fn){$('modalTitle').textContent=title;$('modalText').textContent=msg;const sel=document.createElement('select');for(const [v,t] of options){const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o)}$('modalFields').innerHTML='<label>Escolha</label>';$('modalFields').append(sel);$('modalConfirm').onclick=()=>{const v=sel.value;closeModal();fn(v)};$('overlay').classList.add('show')}
 function closeModal(){$('overlay').classList.remove('show')}
